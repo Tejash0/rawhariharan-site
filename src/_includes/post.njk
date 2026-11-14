@@ -1,0 +1,21 @@
+---
+layout: base.njk
+---
+<article class="wrap narrow post">
+  <p class="meta"><a href="/blog/">Blog</a> · <time datetime="{{ page.date.toISOString().slice(0, 10) }}">{{ page.date | readableDate(lang) }}</time></p>
+  <h1>{{ title }}</h1>
+  {%- if cover %}
+  <img class="post-cover" src="{{ cover }}" alt="" width="1200" height="675">
+  {%- endif %}
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+</article>
+
+<section class="wrap narrow">
+  <div class="comments-placeholder">
+    <h2>Comments</h2>
+    <p>Comments are coming soon. Until then, share your thoughts on <a href="{{ site.socials[0].url }}" rel="noopener" target="_blank">{{ site.socials[0].name }}</a>.</p>
+  </div>
+  {% include "newsletter.njk" %}
+</section>

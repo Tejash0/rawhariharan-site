@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: Updates
+summary: Short news and thoughts from Raw Hariharan.
+permalink: /updates/
+---
+<section class="wrap narrow section">
+  <h1>Updates</h1>
+  <p class="lead-dark">Short news, thoughts and milestones.</p>
+  {%- for update in collections.updates %}
+  <article class="update" lang="{{ update.data.lang or 'en' }}">
+    <p class="meta"><time datetime="{{ update.date.toISOString().slice(0, 10) }}">{{ update.date | readableDate(update.data.lang) }}</time></p>
+    <h2>{{ update.data.title }}</h2>
+    <div class="prose">{{ update.content | safe }}</div>
+  </article>
+  {%- endfor %}
+</section>

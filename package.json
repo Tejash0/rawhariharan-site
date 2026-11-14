@@ -1,0 +1,14 @@
+{
+  "name": "rawhariharan-site",
+  "version": "1.0.0",
+  "description": "Raw Hariharan personal website",
+  "scripts": {
+    "test": "eleventy && node --test",
+    "build": "eleventy",
+    "serve": "eleventy --serve --port=8081"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.7"
+  }
+}

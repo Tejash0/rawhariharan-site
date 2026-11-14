@@ -1,0 +1,19 @@
+---
+layout: base.njk
+title: Contact
+summary: Contact Raw Hariharan for business enquiries, collaborations, partnerships and networking.
+permalink: /contact/
+---
+<section class="wrap narrow section">
+  <h1>Let's talk</h1>
+  <p class="lead-dark">For business enquiries, collaborations, partnerships and networking, send me an email. I read every message.</p>
+  <p><a class="btn btn-navy" href="mailto:{{ site.email }}?subject=Business%20enquiry">Email {{ site.email }}</a></p>
+
+  <h2 class="spaced">Follow my journey</h2>
+  <ul class="social-list social-list-dark">
+    {%- for s in site.socials %}
+    <li><a href="{{ s.url }}" rel="me noopener" target="_blank">{{ s.name }}</a></li>
+    {%- endfor %}
+  </ul>
+  <p class="muted">Based in {{ site.city }}.</p>
+</section>

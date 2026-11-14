@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: Tejash0/rawhariharan-site
+  branch: main
+
+media_folder: /src/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: posts
+    label: Blog posts
+    label_singular: Blog post
+    folder: /src/posts
+    create: true
+    fields:
+      - { label: Title, name: title, widget: string }
+      - {
+          label: Date,
+          name: date,
+          widget: datetime,
+          type: date,
+          picker_utc: true,
+        }
+      - label: Language
+        name: lang
+        widget: select
+        default: en
+        options:
+          - { label: English, value: en }
+          - { label: Hindi, value: hi }
+      - {
+          label: Short summary,
+          name: summary,
+          widget: text,
+          required: false,
+          hint: One or two lines shown on the blog list.,
+        }
+      - { label: Cover photo, name: cover, widget: image, required: false }
+      - { label: Post, name: body, widget: richtext }
+
+  - name: updates
+    label: Updates
+    label_singular: Update
+    folder: /src/updates
+    create: true
+    fields:
+      - { label: Title, name: title, widget: string }
+      - {
+          label: Date,
+          name: date,
+          widget: datetime,
+          type: date,
+          picker_utc: true,
+        }
+      - label: Language
+        name: lang
+        widget: select
+        default: en
+        options:
+          - { label: English, value: en }
+          - { label: Hindi, value: hi }
+      - { label: Update, name: body, widget: richtext }
+
+  - name: projects
+    label: Projects & Ventures
+    label_singular: Venture
+    folder: /src/projects
+    create: true
+    fields:
+      - { label: Name, name: title, widget: string }
+      - {
+          label: Status or field,
+          name: status,
+          widget: string,
+          required: false,
+          hint: "For example: Building now, Real estate",
+        }
+      - {
+          label: Started on,
+          name: date,
+          widget: datetime,
+          type: date,
+          picker_utc: true,
+          hint: Newest ventures are shown first.,
+        }
+      - { label: Logo or photo, name: image, widget: image, required: false }
+      - { label: Website link, name: link, widget: string, required: false }
+      - { label: Description, name: body, widget: richtext }
+
+singletons:
+  - name: profile
+    label: Profile and links
+    file: /src/_data/site.json
+    fields:
+      - { label: Name, name: name, widget: string }
+      - { label: Role line, name: role, widget: string }
+      - { label: Tagline, name: tagline, widget: string }
+      - { label: City, name: city, widget: string }
+      - { label: Home page quote, name: quote, widget: string }
+      - {
+          label: Google description,
+          name: description,
+          widget: text,
+          hint: One sentence about you that search engines show.,
+        }
+      - { label: Photo, name: photo, widget: image }
+      - { label: Email, name: email, widget: string }
+      - label: Social links
+        name: socials
+        widget: list
+        fields:
+          - { label: Name, name: name, widget: string }
+          - { label: Link, name: url, widget: string }
+  - name: about
+    label: About page
+    file: /src/about.md
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Layout, name: layout, widget: hidden, default: page.njk }
+      - { label: Permalink, name: permalink, widget: hidden, default: /about/ }
+      - { label: About text, name: body, widget: richtext }

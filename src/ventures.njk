@@ -1,0 +1,23 @@
+---
+layout: base.njk
+title: Projects & Ventures
+summary: The brands and businesses Raw Hariharan is building.
+permalink: /ventures/
+---
+<section class="wrap section">
+  <h1>Projects &amp; Ventures</h1>
+  <p class="lead-dark">The brands and businesses I am building.</p>
+  <div class="cards">
+    {%- for v in collections.projects %}
+    <article class="card venture">
+      {%- if v.data.image %}
+      <img class="card-img" src="{{ v.data.image }}" alt="" width="640" height="360" loading="lazy">
+      {%- endif %}
+      {%- if v.data.status %}<p class="meta">{{ v.data.status }}</p>{% endif %}
+      <h2>{{ v.data.title }}</h2>
+      <div class="prose">{{ v.content | safe }}</div>
+      {%- if v.data.link %}<p><a href="{{ v.data.link }}" rel="noopener" target="_blank">Visit {{ v.data.title }}</a></p>{% endif %}
+    </article>
+    {%- endfor %}
+  </div>
+</section>

@@ -1,0 +1,57 @@
+---
+layout: base.njk
+---
+<section class="hero">
+  <div class="wrap hero-grid">
+    <img class="portrait" src="{{ site.photo }}" alt="Portrait of {{ site.name }}" width="600" height="600">
+    <div>
+      <p class="eyebrow">{{ site.city }}</p>
+      <h1>{{ site.name }}</h1>
+      <p class="role">{{ site.role }}</p>
+      <p class="lead">{{ site.tagline }}</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="/blog/">Read the blog</a>
+        <a class="btn btn-ghost" href="/contact/">Work with me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-band">
+  <blockquote class="wrap">
+    <p>&ldquo;{{ site.quote }}&rdquo;</p>
+  </blockquote>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>Latest from the blog</h2>
+    <a href="/blog/">All posts</a>
+  </div>
+  <div class="cards">
+    {%- for post in collections.posts.slice(0, 3) %}
+    {% include "post-card.njk" %}
+    {%- else %}
+    <p>The first post is on its way.</p>
+    {%- endfor %}
+  </div>
+</section>
+
+{%- set update = collections.updates[0] %}
+{%- if update %}
+<section class="wrap section">
+  <div class="section-head">
+    <h2>Latest update</h2>
+    <a href="/updates/">All updates</a>
+  </div>
+  <article class="update" lang="{{ update.data.lang or 'en' }}">
+    <p class="meta"><time datetime="{{ update.date.toISOString().slice(0, 10) }}">{{ update.date | readableDate(update.data.lang) }}</time></p>
+    <h3>{{ update.data.title }}</h3>
+    <div class="prose">{{ update.content | safe }}</div>
+  </article>
+</section>
+{%- endif %}
+
+<section class="wrap section">
+  {% include "newsletter.njk" %}
+</section>

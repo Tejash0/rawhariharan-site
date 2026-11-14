@@ -1,0 +1,59 @@
+{%- set nav = [
+  { url: "/", label: "Home" },
+  { url: "/about/", label: "About" },
+  { url: "/blog/", label: "Blog" },
+  { url: "/ventures/", label: "Ventures" },
+  { url: "/updates/", label: "Updates" },
+  { url: "/contact/", label: "Contact" }
+] -%}
+<!doctype html>
+<html lang="{{ lang or 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ summary or site.description }}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ summary or site.description }}">
+  <meta property="og:type" content="{{ 'article' if date and layout == 'post.njk' else 'website' }}">
+  <meta name="theme-color" content="#14213d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@600&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/">{{ site.name }}</a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          {%- for item in nav %}
+          <li><a href="{{ item.url }}"{% if page.url == item.url or (item.url != "/" and page.url.startsWith(item.url)) %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>
+        <p class="footer-name">{{ site.name }}</p>
+        <p class="muted-light">{{ site.city }}</p>
+      </div>
+      <ul class="social-list">
+        {%- for s in site.socials %}
+        <li><a href="{{ s.url }}" rel="me noopener" target="_blank">{{ s.name }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <p class="wrap footer-note">&copy; {{ year }} {{ site.name }}. Posts, photos and contact details shown here are samples until the real ones are added.</p>
+  </footer>
+</body>
+</html>

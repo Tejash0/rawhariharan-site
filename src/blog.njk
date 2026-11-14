@@ -1,0 +1,18 @@
+---
+layout: base.njk
+title: Blog
+summary: Articles by Raw Hariharan on entrepreneurship, brand building, marketing, real estate and personal growth.
+permalink: /blog/
+---
+{%- set cardHeading = "h2" %}
+<section class="wrap section">
+  <h1>Blog</h1>
+  <p class="lead-dark">Ideas, lessons and stories from building businesses, in Hindi and English.</p>
+  <div class="cards">
+    {%- for post in collections.posts %}
+    {% include "post-card.njk" %}
+    {%- else %}
+    <p>The first post is on its way.</p>
+    {%- endfor %}
+  </div>
+</section>
