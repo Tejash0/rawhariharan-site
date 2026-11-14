@@ -5,12 +5,12 @@
   "city": "Patna, Bihar",
   "quote": "Great Brands Begin with Bold Ideas.",
   "description": "Raw Hariharan is an entrepreneur from Patna, Bihar, writing about brand building, business ideas, real estate, sales and marketing.",
-  "photo": "/images/profile-placeholder.svg",
+  "photo": "/images/raw-hariharan.jpg",
   "email": "hello@example.com",
   "socials": [
     { "name": "LinkedIn", "url": "https://www.linkedin.com/in/rawhariharan" },
     { "name": "YouTube", "url": "https://www.youtube.com/@bihtarising" },
-    { "name": "Instagram", "url": "https://www.instagram.com/raw_realtor/" },
+    { "name": "Instagram", "url": "https://www.instagram.com/unfigured_raw/" },
     { "name": "Facebook", "url": "https://www.facebook.com/rawhariharan" },
     { "name": "X", "url": "https://x.com/rawhariharan" }
   ]
