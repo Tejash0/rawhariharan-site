@@ -27,6 +27,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test
       # A "<user>.github.io" repo is served from the root; any other repo from "/<repo>/".
       - run: npx @11ty/eleventy --pathprefix=${{ endsWith(github.event.repository.name, '.github.io') && '/' || format('/{0}/', github.event.repository.name) }}
       - uses: actions/configure-pages@v5

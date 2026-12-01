@@ -1,3 +1,12 @@
 node_modules/
 _site/
 private/
+
+# AI agent files and archives stay local
+AGENTS.md
+CLAUDE.md
+.claude/
+.agents/
+.codex/
+skills-lock.json
+archive/

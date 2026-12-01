@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Raw Hariharan personal website",
   "scripts": {
-    "test": "eleventy && node --test",
+    "test": "rm -rf _site && eleventy && node --test",
     "build": "eleventy",
     "serve": "eleventy --serve --port=8081"
   },
